@@ -1,0 +1,197 @@
+/* =========================================
+   SCOPE: Vendor List Page
+   Theme: Blackout / Grid Layout
+   ========================================= */
+
+.vendor-list-container {
+  --vlist-bg: #050505;
+  --vlist-card-bg: #0e0e0e;
+  --vlist-border: #1f1f1f;
+  --vlist-accent: #6366f1; /* Indigo */
+  --vlist-text: #e5e5e5;
+  --vlist-muted: #71717a;
+
+  min-height: 100vh;
+  background-color: var(--vlist-bg);
+  padding: 40px 20px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+/* --- Header Section --- */
+.vendor-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.vendor-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #fff, #a5a5a5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  letter-spacing: -1px;
+}
+
+.vendor-header p {
+  color: var(--vlist-muted);
+  font-size: 1.1rem;
+}
+
+/* --- The Grid --- */
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Vendor Card --- */
+.vendor-card {
+  background-color: var(--vlist-card-bg);
+  border: 1px solid var(--vlist-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  /* Initial State for Staggered Animation (optional logic handled by CSS purely here) */
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+.vendor-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--vlist-accent);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5),
+    0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Top: Avatar + Badge */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.vendor-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vendor-badge {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--vlist-accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+/* Card Content */
+.vendor-card h3 {
+  color: var(--vlist-text);
+  font-size: 1.25rem;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.vendor-about {
+  color: var(--vlist-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  flex-grow: 1; /* Pushes button to bottom */
+  margin-bottom: 20px;
+}
+
+/* Card Footer / Button */
+.card-footer {
+  margin-top: auto;
+}
+
+.profile-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  background-color: transparent;
+  border: 1px solid var(--vlist-border);
+  color: var(--vlist-text);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.vendor-card:hover .profile-btn {
+  background-color: var(--vlist-accent);
+  border-color: var(--vlist-accent);
+  color: white;
+}
+
+/* --- Loading & Empty States --- */
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--vlist-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--vlist-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+/* --- Animations --- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,128 @@
+/* =========================================
+   SCOPE: Navbar Component Only
+   Theme: Blackout / Glass
+   ========================================= */
+
+/* Local Variables */
+.navbar-container {
+  --nav-bg: rgba(5, 5, 5, 0.8); /* Glassy Black */
+  --nav-border: rgba(255, 255, 255, 0.1);
+  --nav-text: #e5e5e5;
+  --nav-text-muted: #a1a1aa;
+  --nav-accent: #6366f1; /* Electric Indigo */
+  --nav-accent-hover: #4f46e5;
+  --nav-danger: #ef4444; /* Red for Logout */
+  --nav-danger-hover: #dc2626;
+}
+
+/* 1. Main Container (Sticky Header) */
+.navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 70px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px); /* The blurry glass effect */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nav-border);
+  display: flex;
+  justify-content: center;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Content Wrapper (Keeps things aligned) */
+.navbar-container .navbar-content {
+  width: 100%;
+  max-width: 1200px; /* Standard web width */
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 3. Logo Styling */
+.navbar-container .navbar-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: transform 0.2s;
+}
+
+.navbar-container .navbar-logo .dot {
+  color: var(--nav-accent);
+}
+
+.navbar-container .navbar-logo:hover {
+  transform: scale(1.02);
+}
+
+/* 4. Links Section */
+.navbar-container .navbar-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Standard Text Link */
+.navbar-container .navbar-link {
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.navbar-container .navbar-link:hover {
+  color: #ffffff;
+}
+
+/* User Name Display */
+.navbar-container .navbar-user {
+  color: var(--nav-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-right: 10px;
+  border-right: 1px solid var(--nav-border);
+  margin-right: -10px; /* Visual spacing fix */
+}
+
+/* 5. Buttons (Register / Logout) */
+.navbar-container .navbar-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+/* Primary Button (Register) */
+.navbar-container .navbar-btn-primary {
+  background-color: var(--nav-accent);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2);
+}
+
+.navbar-container .navbar-btn-primary:hover {
+  background-color: var(--nav-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+/* Danger Button (Logout) */
+.navbar-container .navbar-btn-danger {
+  background-color: transparent; /* Ghost button style initially */
+  color: var(--nav-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.navbar-container .navbar-btn-danger:hover {
+  background-color: var(--nav-danger);
+  color: white;
+  border-color: var(--nav-danger);
+}

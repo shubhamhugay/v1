@@ -1,0 +1,322 @@
+/* =========================================
+   SCOPE: Vendor Dashboard
+   Theme: Blackout / Vendor Command Center
+   ========================================= */
+
+.vendor-dashboard-container {
+  --vendor-bg: #050505;
+  --vendor-panel: #0e0e0e;
+  --vendor-border: #1f1f1f;
+  --vendor-accent: #6366f1; /* Indigo */
+  --vendor-text: #e5e5e5;
+  --vendor-text-muted: #71717a;
+
+  --btn-success: #10b981; /* Green */
+  --btn-danger: #ef4444; /* Red */
+
+  display: grid;
+  grid-template-columns: 280px 1fr 320px; /* Left | Main | Right (Wider for jobs) */
+  height: calc(100vh - 70px); /* Subtract Navbar height */
+  background-color: var(--vendor-bg);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* --- Common Panel Styles --- */
+.vendor-sidebar,
+.vendor-right-panel {
+  background-color: var(--vendor-panel);
+  border-right: 1px solid var(--vendor-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.vendor-right-panel {
+  border-right: none;
+  border-left: 1px solid var(--vendor-border);
+}
+
+.panel-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--vendor-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.panel-header h3 {
+  margin: 0;
+  color: var(--vendor-text);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.empty-state {
+  padding: 20px;
+  color: var(--vendor-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* --- LEFT: Sidebar (Inbox) --- */
+.user-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.user-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.user-item.active {
+  background-color: rgba(99, 102, 241, 0.1);
+  border-left: 3px solid var(--vendor-accent);
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #ec4899,
+    #8b5cf6
+  ); /* Different gradient for vendors */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  color: var(--vendor-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.user-role {
+  color: var(--vendor-text-muted);
+  font-size: 0.8rem;
+}
+
+/* --- CENTER: Chat Area --- */
+.vendor-main {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--vendor-bg);
+  position: relative;
+}
+
+.chat-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--vendor-border);
+  background-color: rgba(14, 14, 14, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.chat-header h3 {
+  margin: 0;
+  color: var(--vendor-text);
+}
+
+.messages-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  background-color: var(--vendor-panel);
+  color: var(--vendor-text);
+  border: 1px solid var(--vendor-border);
+  align-self: flex-start;
+}
+
+.no-chat-selected {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vendor-text-muted);
+}
+
+.input-area {
+  padding: 20px;
+  border-top: 1px solid var(--vendor-border);
+  display: flex;
+  gap: 10px;
+  background-color: var(--vendor-panel);
+}
+
+.input-area input {
+  flex: 1;
+  background-color: #18181b;
+  border: 1px solid var(--vendor-border);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.input-area input:focus {
+  border-color: var(--vendor-accent);
+}
+
+.input-area button {
+  background-color: transparent;
+  color: var(--vendor-accent);
+  border: 1px solid var(--vendor-border);
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.input-area button:hover {
+  background-color: var(--vendor-accent);
+  color: white;
+}
+
+/* --- RIGHT: Job Board --- */
+.job-list {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.job-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--vendor-border);
+  border-radius: 10px;
+  padding: 15px;
+  transition: transform 0.2s;
+}
+
+.job-card:hover {
+  border-color: var(--vendor-text-muted);
+  transform: translateY(-2px);
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.job-header strong {
+  color: var(--vendor-text);
+  font-size: 0.95rem;
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background-color: rgba(234, 179, 8, 0.2);
+  color: #fbbf24;
+}
+.status-badge.accepted {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+.status-badge.rejected {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+.status-badge.completed {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.job-desc {
+  color: var(--vendor-text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+/* Action Buttons */
+.job-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.job-actions button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  color: white;
+}
+
+.job-actions button:hover {
+  opacity: 0.9;
+}
+
+.btn-accept {
+  background-color: var(--btn-success);
+}
+
+.btn-reject {
+  background-color: var(--btn-danger);
+}
+
+.btn-complete {
+  background-color: var(--vendor-accent);
+}
+
+.status-text {
+  font-size: 0.8rem;
+  color: var(--vendor-text-muted);
+  font-style: italic;
+  width: 100%;
+  text-align: right;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vendor-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}

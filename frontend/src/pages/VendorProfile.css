@@ -1,0 +1,255 @@
+/* =========================================
+   SCOPE: Vendor Profile Page
+   Theme: Blackout / Portfolio
+   ========================================= */
+
+.vendor-profile-container {
+  --vp-bg: #050505;
+  --vp-card-bg: #0e0e0e;
+  --vp-border: #1f1f1f;
+  --vp-accent: #6366f1; /* Indigo */
+  --vp-accent-hover: #4f46e5;
+  --vp-text: #e5e5e5;
+  --vp-muted: #71717a;
+
+  min-height: 100vh;
+  background-color: var(--vp-bg);
+  padding: 40px 20px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--vp-text);
+  box-sizing: border-box;
+}
+
+/* --- Navigation --- */
+.nav-header {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.back-btn {
+  color: var(--vp-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.back-btn:hover {
+  color: var(--vp-accent);
+}
+
+/* --- Profile Hero Section --- */
+.profile-hero {
+  max-width: 1000px;
+  margin: 0 auto 50px;
+  background: var(--vp-card-bg);
+  border: 1px solid var(--vp-border);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+
+  /* Subtle Glow Effect */
+  box-shadow: 0 0 100px -20px rgba(99, 102, 241, 0.1);
+}
+
+/* Avatar */
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  font-size: 3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Info Text */
+.profile-info {
+  flex: 1;
+}
+
+.service-tag {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: var(--vp-accent);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.profile-hero h1 {
+  font-size: 2.5rem;
+  margin: 0 0 15px 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.about-text {
+  color: var(--vp-muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+  max-width: 700px;
+}
+
+/* Chat CTA Button */
+.chat-cta-button {
+  background: linear-gradient(135deg, var(--vp-accent), var(--vp-accent-hover));
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.chat-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* --- Portfolio Section --- */
+.portfolio-section {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.portfolio-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.separator {
+  width: 60px;
+  height: 4px;
+  background-color: var(--vp-accent);
+  border-radius: 2px;
+  margin-bottom: 30px;
+}
+
+.no-history {
+  color: var(--vp-muted);
+  font-style: italic;
+}
+
+/* Grid Layout */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Portfolio Card */
+.portfolio-card {
+  background-color: var(--vp-card-bg);
+  border: 1px solid var(--vp-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  border-color: #333;
+}
+
+/* Image styling */
+.image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.05);
+}
+
+.portfolio-content {
+  padding: 20px;
+}
+
+.portfolio-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: var(--vp-text);
+}
+
+.portfolio-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vp-muted);
+  line-height: 1.5;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .profile-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+  }
+
+  .chat-cta-button {
+    width: 100%;
+  }
+}
+
+/* --- Loading Spinner (Reused) --- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--vp-muted);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--vp-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

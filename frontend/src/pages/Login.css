@@ -1,0 +1,225 @@
+/* =========================================
+   SCOPE: Login Page Only
+   Theme: Blackout / Cyber Dark
+   ========================================= */
+
+/* Local Variables - Only available inside .login-container */
+.login-container {
+  --login-bg: #000000; /* Pure Black Background */
+  --login-card-bg: rgba(20, 20, 20, 0.7); /* Glassy Dark */
+  --login-accent: #6366f1; /* Electric Indigo Accent */
+  --login-accent-hover: #4f46e5;
+  --login-text-main: #ffffff;
+  --login-text-muted: #a1a1aa; /* Light Gray */
+  --login-border: #27272a; /* Dark Gray Border */
+  --login-input-bg: #09090b; /* Very Dark Input */
+  --login-error-bg: rgba(220, 38, 38, 0.2);
+  --login-error-text: #f87171;
+}
+
+/* 1. Main Background */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Animated Dark Gradient Background */
+  background-color: var(--login-bg);
+  background-image: radial-gradient(
+      circle at 15% 50%,
+      rgba(99, 102, 241, 0.15) 0%,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(139, 92, 246, 0.15) 0%,
+      transparent 25%
+    );
+}
+
+/* 2. The Glass Card */
+.login-container .login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 3rem;
+
+  /* Glassmorphism Effect */
+  background: var(--login-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* Entry Animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: loginFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Typography */
+.login-container .login-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.login-container .login-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--login-text-main);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.login-container .login-header p {
+  color: var(--login-text-muted);
+  font-size: 0.95rem;
+}
+
+/* 4. Form Elements */
+.login-container .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.login-container label {
+  display: block;
+  color: var(--login-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  margin-left: 2px;
+  transition: color 0.3s ease;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--login-input-bg);
+  border: 1px solid var(--login-border);
+  color: var(--login-text-main);
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Input Focus State - The "Glow" */
+.login-container input:focus {
+  border-color: var(--login-accent);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  background-color: #000; /* Slightly darker on focus */
+}
+
+.login-container input:focus + label {
+  color: var(--login-accent);
+}
+
+.login-container input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* 5. The Button */
+.login-container .login-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 1rem;
+  background: var(--login-accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2);
+}
+
+.login-container .login-button:hover {
+  background: var(--login-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+}
+
+.login-container .login-button:active {
+  transform: translateY(0);
+}
+
+.login-container .login-button:disabled {
+  background: var(--login-border);
+  color: var(--login-text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 6. Error & Footer */
+.login-container .error-message {
+  background: var(--login-error-bg);
+  color: var(--login-error-text);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  animation: loginShake 0.4s ease-in-out;
+}
+
+.login-container .login-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--login-text-muted);
+}
+
+.login-container .login-footer a {
+  color: var(--login-accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-container .login-footer a:hover {
+  color: #818cf8; /* Lighter indigo */
+  text-decoration: underline;
+}
+
+.login-container .back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  opacity: 0.6;
+  font-size: 0.85rem;
+}
+
+.login-container .back-link:hover {
+  opacity: 1;
+}
+
+/* 7. Animations */
+@keyframes loginFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
